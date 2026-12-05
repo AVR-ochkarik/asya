@@ -68,6 +68,14 @@ transform gl:
     yoffset 130
     xoffset 300
 
+transform nr:
+    zoom 0.8
+    xzoom -1.0
+    yoffset 55
+    xoffset 1500
+    ease 0.5 xoffset 900 
+
+
 
 label start:
     jump Chapter_1_1
@@ -380,7 +388,7 @@ label Chapter_1_2:
     scene black with dissolve
     pause 0.2
     show bg party with dissolve:
-        zoom 1.1
+        zoom 1.15
         xoffset 300
 
     $ renpy.music.set_volume(0.8, channel="music", delay=1.0)
@@ -610,24 +618,13 @@ label Choose_1_2:
             $a_ball += 1
 
             show bg party with dissolve:
-                zoom 1.1
+                zoom 1.15
                 xoffset 300
-            show nn normal at right with dissolve:
-                zoom 0.8
-                xzoom -1.0
-            show gagin normal:
-                zoom 0.75
-                yoffset 130
+            show nn normal at nr with dissolve                
+            show asya normal at gl with dissolve:
                 alpha 0.0
-                xoffset -100
-                ease 0.5 alpha 1.0 xoffset 300
-            show asya normal:
-                zoom 0.75
-                yoffset 130
-                alpha 0.0
-                xoffset -100
                 xzoom 1.0
-                ease 0.5 alpha 1.0 xoffset 0
+                ease 0.5 alpha 1.0 
 
             r "Я посмотрел на Асю."
             r "Она всё ещё стояла немного в стороне, будто готовая в любой момент прекратить разговор и
@@ -637,9 +634,9 @@ label Choose_1_2:
             nn "По крайней мере, пока вы не дали мне повода так считать."
             r "До этого она словно избегала моего взгляда, но теперь смотрела прямо на меня."
 
-            show asya surprised:
+            show asya surprised at gl:
                 pause 1.0
-            show asya hopeful
+            show asya hopeful at gl
 
             r "В её глазах мелькнуло удивление, а затем появилось что-то похожее на улыбку."
             a "Вы так думаете?"
@@ -653,9 +650,14 @@ label Choose_1_2:
             a "Вот видите, Гагин!"
             a "А вы говорите, что я дикая."
             a "Этот господин со мной даже не знаком, а уже составил обо мне более приятное мнение."
+
+            hide asya with dissolve
+            show gagin normal at gl with dissolve
+
             g "Я рад, что у тебя наконец появился защитник."
 
-            show asya hopeful
+            hide gagin with dissolve
+            show asya hopeful at gl with dissolve
 
             a "Мне не нужен защитник!"
             r "Она произнесла это быстро, но уже без прежней резкости."
@@ -675,15 +677,20 @@ label Choose_1_2:
             a "Не знаю."
             a "Я ещё не решила."
 
-            show gagin happy
+            hide asya with dissolve
+            show gagin happy at gl with dissolve
 
             r "Гагин рассмеялся."
             g "Ну вот, теперь вам придётся потерпеть."
             g "Если Ася заинтересовалась человеком, она может задавать вопросы до самого утра."
 
-            show asya hopeful
+            hide gagin with dissolve
+            show asya hopeful at gl with dissolve
 
             r "Ася бросила на него быстрый взгляд, но ничего не ответила."
+
+            show nn nice
+
             r "Я заметил, что теперь она уже не старалась держаться от меня подальше."
             r "Напротив, её внимание, казалось, целиком сосредоточилось на нашем разговоре."
 
@@ -702,25 +709,13 @@ label Choose_1_2:
             $g_ball += 1
 
             show bg party with dissolve:
-                zoom 1.1
+                zoom 1.15
                 xoffset 300
-            show nn normal at right with dissolve:
-                zoom 0.8
-                xzoom -1.0
-            show gagin normal:
-                zoom 0.75
-                yoffset 130
-                alpha 0.0
-                xoffset -100
-                ease 0.5 alpha 1.0 xoffset 300
-            show asya normal:
-                zoom 0.75
-                yoffset 130
-                alpha 0.0
-                xoffset -100
-                xzoom -1.0
-                ease 0.5 alpha 1.0 xoffset -50
-
+            show nn normal at nr with dissolve
+            show gagin normal at gl with dissolve:
+                xoffset -1000
+                ease 0.5  xoffset 0
+            
             r "Я решил не продолжать разговор о характере Аси и обратился к её спутнику."
             nn "Вы давно путешествуете по этим местам?"
 
@@ -764,20 +759,83 @@ label Choose_1_2:
 
             g "Хотя она, разумеется, никогда в этом не признается."
 
-            show asya normal:
-                xzoom 1.0
-                pause 1.0
-                ease 0.5 xoffset 0
+            hide gagin with dissolve
+            show asya normal at gl with dissolve
 
             a "А я всё слышу."
+
+            hide asya with dissolve
+            show gagin normal at gl with dissolve
+
             g "Я и не сомневался."
 
-            show asya annoyed
-
+            hide gagin with dissolve
+            show asya annoyed at gl with dissolve
+            
             a "И вовсе мне здесь не нравится."
             r "Она произнесла это с таким видом, будто вопрос был окончательно закрыт."
+            r "Затем отошла от нас и направилась ближе к воде."
 
+            hide asya with dissolve 
 
+            r "Я проводил её взглядом."
+
+            show nn sad
+
+            r "Она остановилась у самого берега, немного наклонилась вперёд и стала смотреть на 
+                отражения огней."
+            r "Ветер слегка шевелил её короткие волосы."
+            r "Теперь, когда она находилась в стороне, её лицо казалось гораздо спокойнее."
+            nn "Она всегда такая?"
+
+            show gagin normal at gl with dissolve
+
+            r "Гагин посмотрел на сестру и на мгновение задумался."
+
+            show gagin melancholic
+
+            g "Всякая."
+
+            show gagin normal
+
+            g "Иногда она бывает необыкновенно весёлой, иногда совершенно серьёзной."
+            g "Порой кажется, что она сама не знает, что собирается делать через минуту."
+            r "Он произнёс это с улыбкой, но в его взгляде мелькнула забота."
+            g "Впрочем, я к этому уже привык."
+            g "Да и скучно без неё было бы."
+
+            hide gagin with dissolve
+            show nn podozrit:
+                ease 0.5 xoffset 620
+
+            r "Я снова посмотрел на Асю."
+            r "Она стояла у воды, будто совершенно поглощённая собственными мыслями."
+            r "Но когда Гагин начал рассказывать очередную историю о нашем путешествии, она слегка 
+                повернула голову в нашу сторону."
+            r "Мне показалось, что она слушает."
+
+            show nn nice
+
+            r "Гагин производил самое приятное впечатление."
+            r "В нём не было ни малейшей напыщенности, ни желания казаться умнее или значительнее, чем 
+                он был на самом деле."
+            r "Он говорил просто, открыто, и в каждом его слове чувствовалась доброжелательность."
+            r "Мне понравилась эта лёгкость."
+            r "После нескольких дней одиночества я особенно остро ощущал удовольствие от беседы с 
+                человеком, который не заставляет тебя подбирать каждое слово."
+            r "Что же касается его сестры, то она оставалась для меня загадкой."
+            r "Она словно всё время находилась между желанием привлечь внимание и стремлением от него 
+                скрыться."
+            r "Гагин продолжал рассказывать о поездке, а я слушал его, время от времени поглядывая на 
+                Асю."
+            r "Вскоре она повернулась к нам и, заметив мой взгляд, поспешно отвернулась."
+
+            show nn nice
+
+            r "Я невольно улыбнулся."
+            r "Кажется, этот вечер обещает быть гораздо интереснее, чем я предполагал."
+
+            jump Chapter_1_3
 
 
 
