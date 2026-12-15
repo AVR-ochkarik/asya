@@ -4,6 +4,8 @@
 /game/scr/
 /scr/
 /.vscode/
+/android.keystore
+/bundle.keystore
 # Compiled script files. These are important for saving, and so should
 # be preserved by developer and build systems after the game has been released.
 /game/**/*.rpyc
