@@ -1624,7 +1624,9 @@ label Chapter_2_1:
     r "Художник куда-то бросил ветвь."
 
     show nn normal
-    show gagit nice at nr with dissolve
+    show gagit nice at nr with dissolve:
+        zoom 0.9
+        yoffset 72
 
     g "Здравствуйте!"
     g "Простите, что потревожил вас."
@@ -1657,7 +1659,10 @@ label Chapter_2_1:
         расположены предметы..."
     g "Везде мерещатся композиции."
 
-    show gagin normal with dissolve
+    hide gagit with dissolve
+    show gagin normal at nr with dissolve:
+        zoom 0.9
+        yoffset 105
 
     g "Он присел на стул и поставил гитару рядом."
     nn "Так вы действительно решили всерьёз заняться живописью?"
@@ -1739,7 +1744,10 @@ label Chapter_2_1:
     g "Я вчера упоминал о них, но показывать при вечернем освещении было бы бессмысленно."
     g "А сейчас самое подходящее время."
 
-    show gagit normal with dissolve
+    hide gagin with dissolve
+    show gagit normal at nr with dissolve:
+        zoom 0.9
+        yoffset 72
 
     r "Он поднялся со стула и взял гитару."
     g "Я живу совсем недалеко."
@@ -1750,7 +1758,12 @@ label Chapter_2_1:
     g "Вот и прекрасно!"
     g "Тогда собирайтесь."
 
-    show gagit mig
+    show gagit mig:
+        zoom 0.8
+        xzoom -1.0
+        yoffset 120
+        xoffset 900
+
 
     g "Погода ждать не станет."
 
@@ -1759,21 +1772,10 @@ label Chapter_2_1:
     r "Он направился к двери, но на пороге обернулся."
     r "Я оделся, сделал несколько пшиков одеколоном и последовал за ним."
 
+    jump label 2_2
 
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
+label 2_2:
+    r ""
 
 
 
